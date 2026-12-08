@@ -1,0 +1,21 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Secretos y configuración local
+.env
+*.env
+
+# Bases de datos locales
+*.db
+*.sqlite3
+
+# Sistema
+.DS_Store
+Thumbs.db

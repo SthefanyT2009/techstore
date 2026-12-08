@@ -1,0 +1,528 @@
+/* =========================================================
+   TECHSTORE · DASHBOARD, PANELES Y REPORTES
+========================================================= */
+
+/* ---------- Bienvenida del dashboard ---------- */
+
+.ts-bienvenida {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 36px;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #dbe5f5;
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, rgba(6, 182, 212, 0.35), transparent 60%),
+    radial-gradient(ellipse 50% 80% at 0% 100%, rgba(37, 99, 235, 0.4), transparent 60%),
+    linear-gradient(135deg, #0a1020 0%, #12214a 100%);
+  box-shadow: 0 24px 50px -28px rgba(10, 16, 32, 0.8);
+}
+
+.ts-bienvenida::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+  pointer-events: none;
+}
+
+.ts-bienvenida-texto {
+  position: relative;
+  z-index: 1;
+}
+
+.ts-etiqueta {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+}
+
+.ts-bienvenida h1 {
+  margin: 14px 0 6px;
+  font-family: var(--ts-titulos);
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.ts-bienvenida p {
+  max-width: 520px;
+  color: #a9b8d2;
+}
+
+.ts-acciones-rapidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ts-accion-rapida {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ts-degradado);
+  box-shadow: 0 10px 22px -10px rgba(6, 182, 212, 0.7);
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.ts-accion-rapida:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.ts-accion-rapida.ts-accion-neutra {
+  color: #dbe5f5;
+  background: rgba(148, 163, 184, 0.14);
+  box-shadow: none;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.ts-bienvenida-arte {
+  position: relative;
+  z-index: 1;
+}
+
+.ts-chip-fondo {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 36px;
+  color: #67e8f9;
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.35), rgba(6, 182, 212, 0.16));
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  box-shadow: 0 0 60px -12px rgba(6, 182, 212, 0.6);
+}
+
+/* ---------- Paneles ---------- */
+
+.ts-panel {
+  overflow: hidden;
+  border-radius: var(--ts-radio);
+  background: var(--ts-superficie);
+  border: 1px solid var(--ts-linea);
+  box-shadow: var(--ts-sombra);
+}
+
+.ts-panel-filtros {
+  display: grid;
+  gap: 0;
+}
+
+.ts-panel-filtros .ts-herramientas {
+  border-top: 1px solid var(--ts-linea);
+  border-bottom: 0;
+}
+
+.ts-paneles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.ts-panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ts-linea);
+}
+
+.ts-panel-cabecera h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ts-titulos);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--ts-tinta);
+}
+
+.ts-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ts-primario);
+}
+
+.ts-enlace:hover {
+  color: var(--ts-primario-osc);
+}
+
+.ts-lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ts-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--ts-linea);
+}
+
+.ts-lista li:last-child {
+  border-bottom: 0;
+}
+
+.ts-lista li div {
+  display: grid;
+  min-width: 0;
+}
+
+.ts-lista li strong {
+  color: var(--ts-tinta);
+}
+
+.ts-lista li span {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--ts-apagado);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-subtitulo h2 {
+  font-family: var(--ts-titulos);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ts-tinta);
+}
+
+.ts-subtitulo p {
+  font-size: 13.5px;
+  color: var(--ts-apagado);
+}
+
+/* ---------- Filtros de rango (reportes) ---------- */
+
+.ts-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px;
+}
+
+.ts-chip {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ts-texto);
+  background: var(--ts-superficie-2);
+  border: 1px solid var(--ts-linea-fuerte);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ts-chip:hover {
+  border-color: var(--ts-primario);
+}
+
+.ts-chip-activo,
+.ts-chip-activo:hover {
+  color: #fff;
+  background: var(--ts-degradado);
+  border-color: transparent;
+}
+
+/* ---------- Gráfico de ventas por día ---------- */
+
+.ts-grafico-caja {
+  padding: 18px 20px 10px;
+}
+
+.ts-grafico {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ts-grafico-linea {
+  stroke: var(--ts-linea);
+  stroke-width: 1;
+}
+
+.ts-grafico-texto {
+  font-family: var(--ts-fuente);
+  font-size: 11px;
+  fill: var(--ts-apagado);
+}
+
+.ts-grafico-barra {
+  fill: var(--ts-primario);
+  transition: opacity 0.15s;
+}
+
+.ts-grafico-barra:hover {
+  opacity: 0.75;
+}
+
+/* ---------- Rankings (barras horizontales) ---------- */
+
+.ts-ranking {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 18px 20px 22px;
+  list-style: none;
+}
+
+.ts-ranking li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ts-ranking-puesto {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ts-primario);
+  background: #e6eeff;
+}
+
+.ts-ranking-cuerpo {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ts-ranking-texto {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.ts-ranking-texto strong {
+  overflow: hidden;
+  color: var(--ts-tinta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-ranking-texto span {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ts-tinta);
+}
+
+.ts-ranking-pista {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9eef6;
+}
+
+.ts-ranking-barra {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ts-degradado);
+}
+
+.ts-ranking-cuerpo small {
+  font-size: 12px;
+  color: var(--ts-apagado);
+}
+
+@media (max-width: 720px) {
+  .ts-bienvenida {
+    grid-template-columns: 1fr;
+    padding: 24px 22px;
+  }
+
+  .ts-bienvenida-arte {
+    display: none;
+  }
+
+  .ts-paneles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Ventana de reportes (filtros, vista previa y descarga) ---------- */
+
+.ts-boton-excel {
+  color: #fff;
+  background: linear-gradient(135deg, #047857, #10b981);
+  box-shadow: 0 10px 22px -12px rgba(5, 150, 105, 0.9);
+}
+
+.ts-boton-pdf {
+  color: #fff;
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  box-shadow: 0 10px 22px -12px rgba(220, 38, 38, 0.9);
+}
+
+.ts-boton-excel:hover:not(:disabled),
+.ts-boton-pdf:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.ts-informe-bloque {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--ts-radio);
+  background: var(--ts-superficie-2);
+  border: 1px solid var(--ts-linea);
+}
+
+.ts-informe-bloque h3 {
+  font-family: var(--ts-titulos);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--ts-tinta);
+}
+
+.ts-informe-atajos {
+  padding: 0;
+}
+
+.ts-informe-filtros {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.ts-informe-actualizar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ts-informe-aviso {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ts-ambar);
+}
+
+.ts-informe-seleccion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--ts-tinta);
+  cursor: pointer;
+}
+
+.ts-informe-seleccion input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: var(--ts-primario);
+}
+
+.ts-informe-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.ts-informe-kpi {
+  display: grid;
+  gap: 2px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--ts-superficie);
+  border: 1px solid var(--ts-linea);
+  border-left: 4px solid var(--ts-primario);
+}
+
+.ts-informe-kpi span {
+  font-size: 12px;
+  color: var(--ts-apagado);
+}
+
+.ts-informe-kpi strong {
+  font-family: var(--ts-titulos);
+  font-size: 17px;
+  color: var(--ts-tinta);
+}
+
+.ts-informe-graficas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.ts-informe-grafica {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--ts-superficie);
+  border: 1px solid var(--ts-linea);
+}
+
+.ts-informe-grafica img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.ts-informe-apagado {
+  opacity: 0.45;
+}
+
+.ts-informe-tablas {
+  display: grid;
+  gap: 8px;
+}
+
+.ts-informe-subtitulo {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ts-apagado);
+}
+
+.ts-informe-tabla-fila {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ts-superficie);
+  border: 1px solid var(--ts-linea);
+}
+
+.ts-informe-tabla-fila small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ts-apagado);
+}

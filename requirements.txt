@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+cryptography
+pydantic-settings
+python-dotenv
+email-validator
+bcrypt
+pyjwt
+pytest
+httpx
+httpx2
